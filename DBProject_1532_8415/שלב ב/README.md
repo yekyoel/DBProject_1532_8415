@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # דוח פרויקט מסדי נתונים — שלב ב׳
 
 [חזרה לסיכום הפרויקט](../../README.md)
@@ -43,7 +45,7 @@
 
 ## 2. שאילתות SELECT בשתי צורות (Q1–Q4)
 
-### Q1 — סיכום נוכחות חודשי לפי מחלקה (מסך Dashboard)
+### &rlm;Q1 — סיכום נוכחות חודשי לפי מחלקה (מסך Dashboard)
 
 **תיאור השאילתה:** מחשבת עבור כל מחלקה, בכל שנה וחודש, את מספר העובדים השונים שהתייצבו לעבודה, סך המשמרות שבוצעו, וממוצע שעות המשמרת. השאילתה מפרקת את שדה התאריך (`WorkDate`) לשנה וחודש ומאפשרת למנהלי משאבי האנוש לעקוב אחר מגמות נוכחות בלוח המחוונים.
 
@@ -120,7 +122,7 @@ ORDER BY d.DepartmentName, ms.WorkYear, ms.WorkMonth;
 
 ---
 
-### Q2 — עובדים שהשלימו ב־2025 יותר השתלמויות מהממוצע של אותה שנה (מסך Staff)
+### &rlm;Q2 — עובדים שהשלימו ב־2025 יותר השתלמויות מהממוצע של אותה שנה (מסך Staff)
 
 **תיאור השאילתה:** מאתרת את העובדים הפעילים ביותר בלמידה והכשרות בשנת 2025 — מציגה מזהה עובד, שם מלא, מחלקה, סוג סגל ומספר הקורסים שהשלימו ב־2025, עבור עובדים שמספר הקורסים שלהם גבוה מממוצע הקורסים לעובד באותה שנה.
 #### צורה א׳ — תת־שאילתה ב־`HAVING`:
@@ -195,7 +197,7 @@ ORDER BY ec.CourseCount2025 DESC, e.LastName;
 
 ---
 
-### Q3 — עובדים ללא נוכחות ב־3 החודשים האחרונים (מסך Attendance)
+### &rlm;Q3 — עובדים ללא נוכחות ב־3 החודשים האחרונים (מסך Attendance)
 
 **תיאור השאילתה:** מאתרת עובדים שלא דיווחו אף משמרת בשלושת החודשים האחרונים, כולל פירוק תאריך הקליטה לשנה וחודש. מיועדת למסך הנוכחות לצורך זיהוי עובדים בחופשה ממושכת או לא פעילים.
 
@@ -257,7 +259,7 @@ ORDER BY e.LastName, e.FirstName;
 
 ---
 
-### Q4 — ניצול תקציב מול שכר לפי מחלקה (מסך Departments)
+### &rlm;Q4 — ניצול תקציב מול שכר לפי מחלקה (מסך Departments)
 
 **תיאור השאילתה:** מציגה לכל מחלקה את התקציב השנתי שלה, מספר העובדים, סך הוצאות השכר, השכר הממוצע, ואחוז תקציב המחלקה המנוצל לתשלום משכורות.
 #### צורה א׳ — `JOIN` + `GROUP BY`:
@@ -310,7 +312,7 @@ ORDER BY SalaryBudgetPct DESC;
 
 ## 3. שאילתות SELECT נוספות (Q5–Q8)
 
-### Q5 — סגל אקדמי קבוע (Tenured) שנקלט לפני 2015, ממוין לפי ותק (מסך Staff)
+### &rlm;Q5 — סגל אקדמי קבוע (Tenured) שנקלט לפני 2015, ממוין לפי ותק (מסך Staff)
 
 **תיאור השאילתה:** מציגה את חברי הסגל האקדמי הבכירים בעלי קביעות (`Tenured`) שנקלטו למכללה לפני שנת 2015, כולל תחום מחקר, פירוק תאריך הקליטה לשנה, חודש ויום, וחישוב שנות ותק (`AGE`).
 
@@ -342,7 +344,7 @@ ORDER BY e.HireDate ASC;
 
 ---
 
-### Q6 — 5 הקורסים הפופולריים ביותר בפילוח לפי שנה וחודש (מסך Staff — דוח השתלמויות)
+### &rlm;Q6 — 5 הקורסים הפופולריים ביותר בפילוח לפי שנה וחודש (מסך Staff — דוח השתלמויות)
 
 **תיאור השאילתה:** מאתרת באמצעות תת־שאילתה עם `LIMIT 5` את חמשת קורסי ההשתלמות המבוקשים ביותר בכל הזמנים, ומציגה עבורם פילוח של מספר ההשלמות לפי שנה וחודש.
 
@@ -376,7 +378,7 @@ ORDER BY CompletionCount DESC, CompletionYear, CompletionMonth;
 
 ---
 
-### Q7 — עובדים שממוצע המשמרת שלהם ב־2026 גבוה בלפחות רבע שעה מממוצע המכללה (מסך Attendance)
+### &rlm;Q7 — עובדים שממוצע המשמרת שלהם ב־2026 גבוה בלפחות רבע שעה מממוצע המכללה (מסך Attendance)
 
 **תיאור השאילתה:** מחשבת את אורך המשמרת הממוצע בשעות לכל עובד בשנת 2026 מתוך הפרש שעות הכניסה והיציאה, ומסננת באמצעות תת־שאילתה ב־`HAVING` עובדים שממוצע המשמרת שלהם גבוה בלפחות 15 דקות (0.25 שעה) מהממוצע הכלל־מכללתי ב־2026.
 
@@ -416,7 +418,7 @@ ORDER BY AvgShiftHours DESC;
 
 ---
 
-### Q8 — מנהלים בכירים ומספר הכפופים להם באותה מחלקה (מסך Departments)
+### &rlm;Q8 — מנהלים בכירים ומספר הכפופים להם באותה מחלקה (מסך Departments)
 
 **תיאור השאילתה:** מצרפת את טבלת הסגל המנהלי לעצמה דרך טבלת העובדים והמחלקות, ומציגה לכל מנהל בכיר (`Director` או `Head of Administration`) שיש לו מעל 5 כפופים באותה מחלקה את מספר הכפופים ואת תאריכי הקליטה המוקדם והמאוחר ביותר של כפופיו.
 ```sql
@@ -452,7 +454,7 @@ ORDER BY SubordinateCount DESC;
 
 ## 4. שאילתות DELETE (D1–D3)
 
-### D1 — מחיקת רשומות נוכחות מרבעון 1/2025 של סגל אקדמי לא קבוע (מסך Attendance)
+### &rlm;D1 — מחיקת רשומות נוכחות מרבעון 1/2025 של סגל אקדמי לא קבוע (מסך Attendance)
 **תיאור:** ניקוי ארכיון נוכחות — מוחק רשומות נוכחות מהרבעון הראשון של שנת 2025 (חודשים ינואר–מרץ) עבור מרצים מן החוץ ומרצים אורחים (`Adjunct`, `Visiting Professor`). נמחקו **535 רשומות**.
 
 ```sql
@@ -484,7 +486,7 @@ WHERE EXTRACT(YEAR  FROM WorkDate) = 2025
 
 ---
 
-### D2 — מחיקת רישומי השתלמות ישנים של קורס שהופסק (מסך Staff)
+### &rlm;D2 — מחיקת רישומי השתלמות ישנים של קורס שהופסק (מסך Staff)
 **תיאור:** מוחק רשומות השתלמות של קורס מספר 218 שהושלמו לפני שנת 2023 בעקבות סיום ההתקשרות עם ספק הקורס. נמחקו **530 רשומות**.
 
 ```sql
@@ -493,7 +495,7 @@ WHERE CourseID = 218
   AND EXTRACT(YEAR FROM CompletionDate) < 2023;
 ```
 
-### D3 — ניקוי רשומות השתלמות שתאריך סיומן קדם לתאריך קליטת העובד (מסך Staff)
+### &rlm;D3 — ניקוי רשומות השתלמות שתאריך סיומן קדם לתאריך קליטת העובד (מסך Staff)
 **תיאור:** בקרת איכות נתונים — מוחק רשומות בטבלת `Employee_Training` שבהן תאריך השלמת הקורס (`CompletionDate`) מוקדם מתאריך תחילת העבודה של העובד במכללה (`HireDate`). נמחקו **4,186 רשומות** שגויות.
 
 ```sql
@@ -530,7 +532,7 @@ WHERE et.EmployeeID = e.EmployeeID
 
 ## 5. שאילתות UPDATE (U1–U3)
 
-### U1 — העלאת שכר של 5% לכל הסגל האקדמי בעל קביעות (מסך Staff)
+### &rlm;U1 — העלאת שכר של 5% לכל הסגל האקדמי בעל קביעות (מסך Staff)
 **תיאור:** מעדכן את שכר הבסיס (`BaseSalary`) בתוספת של 5% עבור כל העובדים המופיעים בטבלת `AcademicStaff` בסטטוס `Tenured`. עודכנו **178 עובדים**.
 
 ```sql
@@ -561,7 +563,7 @@ WHERE EmployeeID IN (
 
 ---
 
-### U2 — קידום עובדים מנהליים מדרג Mid ל־Senior (מסך Staff)
+### &rlm;U2 — קידום עובדים מנהליים מדרג Mid ל־Senior (מסך Staff)
 **תיאור:** מקדם לדרג `Senior` עובדים מנהליים בדרג `Mid` שנקלטו למכללה לפני שנת 2020 ושכר הבסיס שלהם הוא לפחות 8,000 ₪. עודכנו **15 עובדים**.
 
 ```sql
@@ -594,7 +596,7 @@ WHERE ManagementLevel = 'Mid'
 
 ---
 
-### U3 — הגדלת תקציב ב־8% למחלקות שבהן סך השכר עולה על 70% מהתקציב (מסך Departments)
+### &rlm;U3 — הגדלת תקציב ב־8% למחלקות שבהן סך השכר עולה על 70% מהתקציב (מסך Departments)
 **תיאור:** מאתר באמצעות תת־שאילתה מקובצת (`GROUP BY ... HAVING`) מחלקות שבהן סך משכורות העובדים עולה על 70% מתקציב המחלקה, ומגדיל את תקציבן ב־8%. עודכנה **מחלקה אחת** (Operations, Security & Maintenance).
 
 ```sql
@@ -691,9 +693,9 @@ SELECT DepartmentID, DepartmentName, Budget FROM Department WHERE DepartmentID =
 
 | # | שם האילוץ | טבלה | פקודת `ALTER TABLE` | מוטיבציה ותועלת |
 |---|---|---|---|---|
-| **C1** | `chk_min_salary` | `Employee` | `ALTER TABLE Employee ADD CONSTRAINT chk_min_salary CHECK (BaseSalary >= 5000);` | מונע הזנת שכר שלילי, אפס או נמוך משכר המינימום במכללה, ושומר על אמינות חישובי השכר והתקציב. |
-| **C2** | `chk_reasonable_clockin` | `AttendanceRecord` | `ALTER TABLE AttendanceRecord ADD CONSTRAINT chk_reasonable_clockin CHECK (ClockInTime >= '05:00:00' AND ClockInTime <= '16:00:00');` | מונע דיווחי כניסה בשעות לא סבירות (למשל 03:00 לפנות בוקר) כתוצאה מטעות הקלדה, ושומר על דיוק דוחות השעות. |
-| **C3** | `uq_employee_workdate` | `AttendanceRecord` | `ALTER TABLE AttendanceRecord ADD CONSTRAINT uq_employee_workdate UNIQUE (EmployeeID, WorkDate);` | מבטיח שעובד לא יוכל לדווח שתי רשומות נוכחות באותו תאריך, ויוצר אוטומטית אינדקס B-Tree משולב על `(EmployeeID, WorkDate)`. |
+| **C1** | `chk_min_salary` | `Employee` | <span dir="ltr">`ALTER TABLE Employee ADD CONSTRAINT chk_min_salary CHECK (BaseSalary >= 5000);`</span> | מונע הזנת שכר שלילי, אפס או נמוך משכר המינימום במכללה, ושומר על אמינות חישובי השכר והתקציב. |
+| **C2** | `chk_reasonable_clockin` | `AttendanceRecord` | <span dir="ltr">`ALTER TABLE AttendanceRecord ADD CONSTRAINT chk_reasonable_clockin CHECK (ClockInTime >= '05:00:00' AND ClockInTime <= '16:00:00');`</span> | מונע דיווחי כניסה בשעות לא סבירות (למשל 03:00 לפנות בוקר) כתוצאה מטעות הקלדה, ושומר על דיוק דוחות השעות. |
+| **C3** | `uq_employee_workdate` | `AttendanceRecord` | <span dir="ltr">`ALTER TABLE AttendanceRecord ADD CONSTRAINT uq_employee_workdate UNIQUE (EmployeeID, WorkDate);`</span> | מבטיח שעובד לא יוכל לדווח שתי רשומות נוכחות באותו תאריך, ויוצר אוטומטית אינדקס B-Tree משולב על `(EmployeeID, WorkDate)`. |
 
 ### הרצת פקודות `ALTER TABLE` להוספת האילוצים:
 ![Constraints ALTER TABLE](../../screenshots/stage2/constraints_alter.png)
@@ -722,9 +724,9 @@ SELECT DepartmentID, DepartmentName, Budget FROM Department WHERE DepartmentID =
 
 | # | שם האינדקס | הגדרת האינדקס | מוטיבציה | לפני הוספת האינדקס | אחרי הוספת האינדקס |
 |---|---|---|---|---|---|
-| **I1** | `idx_employee_departmentid` | `CREATE INDEX idx_employee_departmentid ON Employee(DepartmentID);` | עמודת מפתח זר המשמשת בצירופים ובסינונים לפי מחלקה (Q1, Q2, Q4, Q7, Q8). | **0.387 ms** (`Seq Scan`, cost=`35.32`, הסרת 947 שורות בסינון) | **0.945 ms** (`Bitmap Index Scan`, cost ירד ל־`28.17`) |
-| **I2** | `idx_attendance_workdate` | `CREATE INDEX idx_attendance_workdate ON AttendanceRecord(WorkDate);` | טבלה בת 20,000 שורות; מאיץ סינון לפי טווחי תאריכים (Q1, Q3, Q7). | **2.245 ms** (`Seq Scan`, cost=`439.97`, הסרת 13,850 שורות) | **0.757 ms** (`Bitmap Index Scan`, cost=`310.33` — **שיפור של פי 3**) |
-| **I3** | `idx_training_completiondate` | `CREATE INDEX idx_training_completiondate ON Employee_Training(CompletionDate);` | טבלה בת 20,000 שורות; משמשת לשאילתות ולדוחות לפי תאריך השלמת קורס (Q2, Q6, D2, D3). | **15.982 ms** (`Seq Scan` + `HashAggregate`, Planning=`2.073 ms`) | **3.496 ms** (`Seq Scan` + `HashAggregate`, Planning=`0.239 ms`) |
+| **I1** | `idx_employee_departmentid` | <span dir="ltr">`CREATE INDEX idx_employee_departmentid ON Employee(DepartmentID);`</span> | עמודת מפתח זר המשמשת בצירופים ובסינונים לפי מחלקה (Q1, Q2, Q4, Q7, Q8). | <span dir="ltr">**0.387 ms**</span> (`Seq Scan`, cost=`35.32`, הסרת 947 שורות בסינון) | <span dir="ltr">**0.945 ms**</span> (`Bitmap Index Scan`, cost ירד ל־`28.17`) |
+| **I2** | `idx_attendance_workdate` | <span dir="ltr">`CREATE INDEX idx_attendance_workdate ON AttendanceRecord(WorkDate);`</span> | טבלה בת 20,000 שורות; מאיץ סינון לפי טווחי תאריכים (Q1, Q3, Q7). | <span dir="ltr">**2.245 ms**</span> (`Seq Scan`, cost=`439.97`, הסרת 13,850 שורות) | <span dir="ltr">**0.757 ms**</span> (`Bitmap Index Scan`, cost=`310.33` — **שיפור של פי 3**) |
+| **I3** | `idx_training_completiondate` | <span dir="ltr">`CREATE INDEX idx_training_completiondate ON Employee_Training(CompletionDate);`</span> | טבלה בת 20,000 שורות; משמשת לשאילתות ולדוחות לפי תאריך השלמת קורס (Q2, Q6, D2, D3). | <span dir="ltr">**15.982 ms**</span> (`Seq Scan` + `HashAggregate`, <span dir="ltr">Planning=`2.073 ms`</span>) | <span dir="ltr">**3.496 ms**</span> (`Seq Scan` + `HashAggregate`, <span dir="ltr">Planning=`0.239 ms`</span>) |
 
 ### צילומי הרצה של `EXPLAIN ANALYZE` — לפני ואחרי כל אינדקס:
 
@@ -741,30 +743,30 @@ SELECT DepartmentID, DepartmentName, Budget FROM Department WHERE DepartmentID =
 
 #### אינדקס 2 (`idx_attendance_workdate` על `AttendanceRecord.WorkDate`):
 
-**לפני יצירת האינדקס (`2.245 ms` — `Seq Scan`)**
+**לפני יצירת האינדקס (<span dir="ltr">`2.245 ms`</span> — `Seq Scan`)**
 
 <img src="../../screenshots/stage2/idx2_before.png" alt="Index 2 Before" width="100%">
 
-**אחרי יצירת האינדקס (`0.757 ms` — `Bitmap Index Scan`)**
+**אחרי יצירת האינדקס (<span dir="ltr">`0.757 ms`</span> — `Bitmap Index Scan`)**
 
 <img src="../../screenshots/stage2/idx2_after.png" alt="Index 2 After" width="100%">
 
 
 #### אינדקס 3 (`idx_training_completiondate` על `Employee_Training.CompletionDate`):
 
-**לפני יצירת האינדקס (`15.982 ms`)**
+**לפני יצירת האינדקס (<span dir="ltr">`15.982 ms`</span>)**
 
 <img src="../../screenshots/stage2/idx3_before.png" alt="Index 3 Before" width="100%">
 
-**אחרי יצירת האינדקס (`3.496 ms`)**
+**אחרי יצירת האינדקס (<span dir="ltr">`3.496 ms`</span>)**
 
 <img src="../../screenshots/stage2/idx3_after.png" alt="Index 3 After" width="100%">
 
 
 **הסבר התוצאות:**
 - **אינדקס I1 (`Employee.DepartmentID`):** לפני הוספת האינדקס מתכנן השאילתות ביצע **Seq Scan** על כל 1,000 שורות טבלת `Employee` וסינן החוצה 947 שורות (`cost=35.32`). לאחר הוספת האינדקס המתכנן עבר ל־**Bitmap Index Scan + Bitmap Heap Scan** על 53 השורות הרלוונטיות בלבד והוריד את העלות החזויה ל־`28.17`. בריצה הראשונה מיד לאחר יצירת האינדקס נדרשה קריאה ראשונית של שני בלוקים מהדיסק (`read=2`) ולכן הזמן בפועל היה 0.945ms לעומת 0.387ms מהזיכרון המטמון בטבלה קטנה של 14 דפים בלבד. בטבלאות גדולות יותר החיסכון של ה־Bitmap Index Scan משמעותי מאוד.
-- **אינדקס I2 (`AttendanceRecord.WorkDate`):** מדגים בצורה מובהקת את התועלת של אינדקס B-Tree בטבלה גדולה (כ־20,000 שורות): לפני האינדקס בוצע **Seq Scan** שקרא וסרק את כל הטבלה וסינן 13,850 שורות ב־**2.245 ms** (`cost=439.97`). לאחר הוספת האינדקס המתכנן עבר ל־**Bitmap Index Scan** שקפץ ישירות לטווח התאריכים המבוקש, וזמן הריצה צנח ל־**0.757 ms** — **שיפור של פי 3 במהירות הריצה**.
-- **אינדקס I3 (`Employee_Training.CompletionDate`):** השאילתה מבצעת קיבוץ (`GROUP BY EXTRACT(YEAR FROM CompletionDate)`) על **כל** שורות הטבלה ללא תנאי `WHERE`. מאחר שיש לקרוא 100% מהשורות בכל מקרה, המתכנן של PostgreSQL בוחר בחוכמה להמשיך ב־**Seq Scan** (קריאה רציפה של 109 בלוקים מהירה יותר מגישה אקראית דרך אינדקס לכל שורות הטבלה). זמן הריצה התקצר מ־**15.982 ms** ל־**3.496 ms** בזכות הימצאות כל 109 הדפים בזיכרון המטמון (`shared hit=109`) ועדכון סטטיסטיקות הטבלה בעת בניית האינדקס. כאשר מוסיפים תנאי סינון על טווח תאריכים (כמו ב־Q2 או D2), המתכנן משתמש באינדקס זה לביצוע Index Scan מהיר.
+- **אינדקס I2 (`AttendanceRecord.WorkDate`):** מדגים בצורה מובהקת את התועלת של אינדקס B-Tree בטבלה גדולה (כ־20,000 שורות): לפני האינדקס בוצע **Seq Scan** שקרא וסרק את כל הטבלה וסינן 13,850 שורות ב־<span dir="ltr">**2.245 ms**</span> (`cost=439.97`). לאחר הוספת האינדקס המתכנן עבר ל־**Bitmap Index Scan** שקפץ ישירות לטווח התאריכים המבוקש, וזמן הריצה צנח ל־<span dir="ltr">**0.757 ms**</span> — **שיפור של פי 3 במהירות הריצה**.
+- **אינדקס I3 (`Employee_Training.CompletionDate`):** השאילתה מבצעת קיבוץ (`GROUP BY EXTRACT(YEAR FROM CompletionDate)`) על **כל** שורות הטבלה ללא תנאי `WHERE`. מאחר שיש לקרוא 100% מהשורות בכל מקרה, המתכנן של PostgreSQL בוחר בחוכמה להמשיך ב־**Seq Scan** (קריאה רציפה של 109 בלוקים מהירה יותר מגישה אקראית דרך אינדקס לכל שורות הטבלה). זמן הריצה התקצר מ־<span dir="ltr">**15.982 ms**</span> ל־<span dir="ltr">**3.496 ms**</span> בזכות הימצאות כל 109 הדפים בזיכרון המטמון (`shared hit=109`) ועדכון סטטיסטיקות הטבלה בעת בניית האינדקס. כאשר מוסיפים תנאי סינון על טווח תאריכים (כמו ב־Q2 או D2), המתכנן משתמש באינדקס זה לביצוע Index Scan מהיר.
 
 ---
 
@@ -778,3 +780,5 @@ SELECT DepartmentID, DepartmentName, Budget FROM Department WHERE DepartmentID =
 | [`Index.sql`](Index.sql) | 3 אינדקסים ובדיקת זמני ריצה לפני/אחרי באמצעות `EXPLAIN ANALYZE` |
 | [`backup2`](backup2) | קובץ גיבוי מעודכן של בסיס הנתונים לשלב ב׳ |
 | [`README.md`](README.md) | דוח מפורט זה לשלב ב׳ |
+
+</div>

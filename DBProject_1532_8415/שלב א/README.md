@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # דוח פרויקט מסדי נתונים — שלב א׳
 
 [חזרה לסיכום הפרויקט](../../README.md)
@@ -7,7 +9,7 @@
 **קורס:** בסיסי נתונים (מסדי נתונים)  
 **שמות המגישים:** יואל יקותיאל, איתי בן עמי  
 **מזהה פרויקט:** `DBProject_1532_8415`  
-**סביבת עבודה טכנולוגית:** PostgreSQL 17 / 16+, Docker Compose, pgAdmin 4, Python 3 (Faker), Mockaroo, Google AI Studio  
+**סביבת עבודה טכנולוגית:** <span dir="ltr">PostgreSQL 17 / 16+, Docker Compose, pgAdmin 4, Python 3 (Faker), Mockaroo, Google AI Studio</span>  
 **תאריך הגשה:** נובמבר 2026  
 
 ---
@@ -42,25 +44,25 @@
 
 במסגרת תכנון המערכת והבנת צורכי המשתמש, אופיינו ארבעה מסכי מפתח באב־טיפוס אינטראקטיבי שנבנה באמצעות **Google AI Studio**:
 
-### Dashboard
+### &rlm;Dashboard
 
 לוח מחוונים ראשי למשאבי אנוש: התפלגות סגל, מדדי נוכחות ומעקב תקציבי.
 
 <img src="../../screenshots/stage1/dashboard.png" alt="Dashboard" width="100%">
 
-### Departments
+### &rlm;Departments
 
 ניהול רשימת המחלקות, התקציב השנתי המוקצה ומספר אנשי הסגל המשויכים.
 
 <img src="../../screenshots/stage1/department.png" alt="Departments" width="100%">
 
-### Staff Directory
+### &rlm;Staff Directory
 
 מאגר עובדים המאפשר סינון לפי סגל אקדמי או מנהלי, והצגת פרטי שכר ותפקיד.
 
 <img src="../../screenshots/stage1/staff.png" alt="Staff Directory" width="100%">
 
-### Attendance
+### &rlm;Attendance
 
 שעון נוכחות ויומן מעקב לדיווחי כניסה ויציאה של עובדים.
 
@@ -69,7 +71,7 @@
 * **קישור לממשק החי ב־Google AI Studio:**  
   [פתיחת האפליקציה ב־Google AI Studio](https://ai.studio/apps/26c68d43-b8ed-48e8-93e4-edd17ac53a6a?fullscreenApplet=true)
 * **קוד מקור של ה־Mockup:**  
-  קוד הממשק (React + Vite + TypeScript) נשמר בתיקייה המקומית: [`UI_mockUp/`](UI_mockUp/).
+  קוד הממשק (React + Vite + TypeScript) נשמר בתיקייה המקומית: [<span dir="ltr">`UI_mockUp/`</span>](UI_mockUp/).
 
 ---
 
@@ -109,7 +111,7 @@
 * **מפתח ראשי מורכב:** `(EmployeeID, CourseID, CompletionDate)`. הכללת תאריך הסיום (`CompletionDate`) במפתח הראשי מאפשרת תיעוד של אותו עובד באותו קורס במועדי השלמה שונים.
 
 ### 4. עמידה בכללי נרמול (3NF)
-* **1NF:** כל העמודות מכילות ערכים אטומיים בלבד; אין רשימות מופרדות בפסיקים או קבוצות חוזרות.
+* **&rlm;1NF:** כל העמודות מכילות ערכים אטומיים בלבד; אין רשימות מופרדות בפסיקים או קבוצות חוזרות.
 * **2NF:** כל השדות שאינם חלק מהמפתח תלויים באופן מלא במפתח הראשי כולו (בטבלאות בעלות מפתח מורכב אין תלות חלקית).
 * **3NF:** אין תלויות טרנזיטיביות בין שדות שאינם מפתחות (למשל, פרטי מחלקה ותקציבה שמורים אך ורק ב־`Department` ולא משוכפלים אצל העובד).
 
@@ -120,14 +122,14 @@
 הסכמה כוללת 7 טבלאות מנורמלות:
 
 | שם הטבלה | מהות הטבלה | מפתח ראשי (PK) | מפתחות זרים (FK) | אילוצים מרכזיים |
-| :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- |
 | **Department** | מחלקות המכללה | `DepartmentID` | אין | `Budget >= 0`, `UNIQUE(DepartmentName)` |
 | **TrainingCourse** | קטלוג קורסי הכשרה | `CourseID` | אין | `UNIQUE(CourseName)` |
 | **Employee** | ישות־על לכלל עובדי המכללה | `EmployeeID` | `DepartmentID` -> Department | `LENGTH(ID_Number) = 9`, `BaseSalary >= 0`, `HireDate <= CURRENT_DATE` |
 | **AdministrativeStaff** | תת־סוג: סגל מנהלי | `EmployeeID` | `EmployeeID` -> Employee | `ManagementLevel IN ('Entry', 'Junior', ...)` |
 | **AcademicStaff** | תת־סוג: סגל אקדמי | `EmployeeID` | `EmployeeID` -> Employee | `TenureStatus IN ('Tenured', 'Tenure-Track', ...)` |
 | **AttendanceRecord** | ישות חלשה: דיווחי נוכחות | `(EmployeeID, RecordID)` | `EmployeeID` -> Employee | `WorkDate <= CURRENT_DATE`, `ClockOutTime >= ClockInTime` |
-| **Employee_Training** | טבלת קשר M:N: השלמת קורסים | `(EmployeeID, CourseID, CompletionDate)` | `EmployeeID` -> Employee,<br>`CourseID` -> Course | `CompletionDate <= CURRENT_DATE` |
+| **Employee_Training** | טבלת קשר M:N: השלמת קורסים | `(EmployeeID, CourseID, CompletionDate)` | `EmployeeID` -> Employee<br>`CourseID` -> Course | `CompletionDate <= CURRENT_DATE` |
 
 * **מילון נתונים מפורט ומלא:** ראו קובץ [`Data_Dictionary.md`](Data_Dictionary.md).
 * **סקריפט יצירת הטבלאות:** ראו קובץ [`createTables.sql`](createTables.sql).
@@ -139,24 +141,18 @@
 
 על פי דרישות ההנחיות לשלב א׳, הנתונים נוצרו ואוכלסו ב־**3 שיטות שונות לחלוטין**, ובנוסף הורחבו לכמות מספקת (לפחות 500 בכל טבלה ולפחות 20,000 בשתיים מהן):
 
-```
-                                  [ שיטות אכלוס הנתונים ]
-                                             │
-         ┌───────────────────────────────────┼───────────────────────────────────┐
-         │                                   │                                   │
-      שיטה 1:                             שיטה 2:                             שיטה 3:
-   Python + Faker                         Mockaroo                           SQL ידני
-         │                                   │                                   │
-  20,000 Attendance                   500 Employees                       12 Departments
-  20,000 Training                     250 Administrative Staff            18 Training Courses
-                                      250 Academic Staff
-```
+| שיטה 1: Python + Faker | שיטה 2: Mockaroo | שיטה 3: SQL ידני |
+| --- | --- | --- |
+| 20,000 רשומות `AttendanceRecord` | 500 רשומות `Employee` | 12 רשומות `Department` |
+| 20,000 רשומות `Employee_Training` | 250 רשומות `AdministrativeStaff` | 18 רשומות `TrainingCourse` |
+| | 250 רשומות `AcademicStaff` | |
+
 ### פירוט שלוש השיטות:
 1. **שיטה 1 — תסריט Python וספריית Faker:**
    - קובץ: [`Programing/generate_data.py`](Programing/generate_data.py) -> יוצר את [`Programing/insertTables_Python.sql`](Programing/insertTables_Python.sql).
    - מייצר **20,000 רשומות** ל־`AttendanceRecord` (חלוקה לפי שבועות עבודה בישראל ראשון־חמישי, שעות עבודה הגיוניות) ו־**20,000 רשומות** ל־`Employee_Training`.
 2. **שיטה 2 — מחולל Mockaroo:**
-   - תיקייה: [`mockarooFiles/`](mockarooFiles/) (כולל קובץ הסכמות [`mockaroo_schemas.json`](mockarooFiles/mockaroo_schemas.json) והוראות ב־[`mockaroo_instructions.md`](mockarooFiles/mockaroo_instructions.md)).
+   - תיקייה: [<span dir="ltr">`mockarooFiles/`</span>](mockarooFiles/) (כולל קובץ הסכמות [`mockaroo_schemas.json`](mockarooFiles/mockaroo_schemas.json) והוראות ב־[`mockaroo_instructions.md`](mockarooFiles/mockaroo_instructions.md)).
    - מייצר **500 עובדים** ב־`Employee`, **250 רשומות** ב־`AdministrativeStaff` ו־**250 רשומות** ב־`AcademicStaff`.
 3. **שיטה 3 — פקודות SQL ישירות (ידניות):**
    - קובץ: [`DataImportFiles/insertTables_Manual.sql`](DataImportFiles/insertTables_Manual.sql).
@@ -182,15 +178,15 @@
 ### ספירת שורות סופית במסד הנתונים (בדיקת audit.sql):
 
 | שם הטבלה | דרישת מינימום | כמות בפועל | סטטוס |
-| :--- | :--- | :--- | :---: |
-| `Department` | $\ge 500$ | **500** | מאוכלס ותקין |
-| `TrainingCourse` | $\ge 500$ | **500** | מאוכלס ותקין |
-| `Employee` | $\ge 500$ | **1,000** | מאוכלס ותקין |
-| `AdministrativeStaff` | $\ge 500$ | **500** | מאוכלס ותקין |
-| `AcademicStaff` | $\ge 500$ | **500** | מאוכלס ותקין |
-| `AttendanceRecord` | $\ge 20,000$ | **20,000** | מאוכלס ותקין |
-| `Employee_Training` | $\ge 20,000$ | **20,000** | מאוכלס ותקין |
-| **סה"כ רשומות במסד** | $\ge 42,000$ | **43,000** | **עמידה מלאה בדרישות** |
+| --- | --- | --- | :---: |
+| `Department` | לפחות 500 | **500** | מאוכלס ותקין |
+| `TrainingCourse` | לפחות 500 | **500** | מאוכלס ותקין |
+| `Employee` | לפחות 500 | **1,000** | מאוכלס ותקין |
+| `AdministrativeStaff` | לפחות 500 | **500** | מאוכלס ותקין |
+| `AcademicStaff` | לפחות 500 | **500** | מאוכלס ותקין |
+| `AttendanceRecord` | לפחות 20,000 | **20,000** | מאוכלס ותקין |
+| `Employee_Training` | לפחות 20,000 | **20,000** | מאוכלס ותקין |
+| **סה"כ רשומות במסד** | לפחות 42,000 | **43,000** | **עמידה מלאה בדרישות** |
 
 ---
 
@@ -199,7 +195,7 @@
 בסיס הנתונים גובה בשתי השיטות המקובלות בפורמט `Custom` (`.dump`):
 
 | סוג גיבוי | מיקום הקובץ בפרויקט | אופן הביצוע |
-| :--- | :--- | :--- |
+| --- | --- | --- |
 | **CLI (שורת הפקודה)** | [`backups/backup_2026-11-03_cli.dump`](backups/backup_2026-11-03_cli.dump) | פקודת `pg_dump -U postgres -F c` מתוך הקונטיינר |
 | **GUI (ממשק pgAdmin)** | [`backups/backup_2026-11-03_ui.dump`](backups/backup_2026-11-03_ui.dump) | תפריט Backup בממשק pgAdmin 4 |
 
@@ -225,7 +221,7 @@
 להרצה מלאה של שלב א׳ על גבי מסד נתונים חדש ונקי:
 
 ```powershell
-# 1. מעבר לתיקיית שלב א' מתוך שורש המאגר
+# 1. cd: מעבר לתיקיית שלב א' מתוך שורש המאגר
 cd "DBProject_1532_8415\שלב א"
 
 # 2. בניית קובץ האכלוס המאוחד (במידת הצורך)
@@ -253,34 +249,40 @@ docker exec PostgreSQL_DB psql -v ON_ERROR_STOP=1 -U postgres -d college_stage_a
 
 ## 9. מיפוי קובצי הפרויקט בתיקייה
 
-```
+<div dir="ltr">
+
+<pre>
 DBProject_1532_8415/שלב א/
-├── README.md                      # מסמך זה — דוח שלב א' המלא והמפורט
-├── createTables.sql               # סקריפט DDL ליצירת 7 הטבלאות והאילוצים (3NF)
-├── dropTables.sql                 # סקריפט מחיקת טבלאות בסדר תלויות הפוך
-├── insertTables.sql               # סקריפט אכלוס מאוחד ומלא (43,000 שורות)
-├── insertTables_Extra.sql         # השלמות שורות מעבר לבסיס
-├── selectAll.sql                  # שאילתות בדיקה ושליפה מדגמית
-├── audit.sql                      # שאילתת ספירת שורות לפי טבלה
-├── Data_Dictionary.md             # מילון נתונים מפורט בעברית/אנגלית
-├── backups/                       # קובצי הגיבוי הרשמיים (CLI ו-UI)
+├── README.md                      # <span dir="rtl">מסמך זה — דוח שלב א' המלא והמפורט</span>
+├── createTables.sql               # <span dir="rtl">סקריפט DDL ליצירת 7 הטבלאות והאילוצים (3NF)</span>
+├── dropTables.sql                 # <span dir="rtl">סקריפט מחיקת טבלאות בסדר תלויות הפוך</span>
+├── insertTables.sql               # <span dir="rtl">סקריפט אכלוס מאוחד ומלא (43,000 שורות)</span>
+├── insertTables_Extra.sql         # <span dir="rtl">השלמות שורות מעבר לבסיס</span>
+├── selectAll.sql                  # <span dir="rtl">שאילתות בדיקה ושליפה מדגמית</span>
+├── audit.sql                      # <span dir="rtl">שאילתת ספירת שורות לפי טבלה</span>
+├── Data_Dictionary.md             # <span dir="rtl">מילון נתונים מפורט בעברית/אנגלית</span>
+├── backups/                       # <span dir="rtl">קובצי הגיבוי הרשמיים (CLI ו-UI)</span>
 │   ├── backup_2026-11-03_cli.dump
 │   └── backup_2026-11-03_ui.dump
-├── DataImportFiles/               # שיטה 3 — אכלוס ידני
+├── DataImportFiles/               # <span dir="rtl">שיטה 3 — אכלוס ידני</span>
 │   └── insertTables_Manual.sql
-├── mockarooFiles/                 # שיטה 2 — אכלוס באמצעות Mockaroo
+├── mockarooFiles/                 # <span dir="rtl">שיטה 2 — אכלוס באמצעות Mockaroo</span>
 │   ├── insertTables_Mockaroo.sql
 │   ├── mockaroo_instructions.md
 │   └── mockaroo_schemas.json
-├── Programing/                    # שיטה 1 — אכלוס באמצעות Python
+├── Programing/                    # <span dir="rtl">שיטה 1 — אכלוס באמצעות Python</span>
 │   ├── build_insert_tables.py
 │   ├── generate_data.py
 │   ├── insertTables_Python.sql
 │   └── requirements.txt
-├── ERD&DSD/                       # תרשימי המודל
+├── ERD&amp;DSD/                       # <span dir="rtl">תרשימי המודל</span>
 │   ├── ERD_College.erdplus
 │   ├── ERD_image.png
 │   ├── DSD_College.erdplus
 │   └── DSD_image.png
-└── UI_mockUp/                     # קוד מקור מלא של אב-הטיפוס לממשק (React)
-```
+└── UI_mockUp/                     # <span dir="rtl">קוד מקור מלא של אב-הטיפוס לממשק (React)</span>
+</pre>
+
+</div>
+
+</div>
