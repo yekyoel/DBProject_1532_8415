@@ -1,0 +1,20 @@
+ no |                      checkname                       | expected | actual | result 
+----+------------------------------------------------------+----------+--------+--------
+  1 | Business tables in schema public                     |       18 |     18 | PASS
+  2 | Tables whose row count changed                       |        0 |      0 | PASS
+  3 | Tables without a primary key                         |        0 |      0 | PASS
+  4 | Foreign keys in schema public                        |       20 |     20 | PASS
+  5 | Constraints that are not validated                   |        0 |      0 | PASS
+  6 | Warehouses whose manager is not administrative staff |        0 |      0 | PASS
+  7 | Loans whose borrower does not exist                  |        0 |      0 | PASS
+  8 | Loans that predate the hire date of the borrower     |        0 |      0 | PASS
+  9 | Original manager names kept in StaffMap              |      500 |    500 | PASS
+ 10 | Original borrower names kept in StaffMap             |      300 |    300 | PASS
+ 11 | Old text columns still present                       |        0 |      0 | PASS
+ 12 | Catalog items that are not in exactly one subtype    |        0 |      0 | PASS
+ 13 | Employees whose subtype does not match EmployeeType  |        0 |      0 | PASS
+ 14 | Views                                                |        2 |      2 | PASS
+ 15 | Loans missing from or duplicated in view 1           |        0 |      0 | PASS
+ 16 | Warehouses missing from or duplicated in view 2      |        0 |      0 | PASS
+(16 rows)
+

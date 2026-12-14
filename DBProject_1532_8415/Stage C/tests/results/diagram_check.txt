@@ -1,0 +1,4 @@
+Database : 18 tables, 96 columns, 20 foreign keys
+DSD      : 18 tables, 20 foreign keys
+ERD      : 18 entities, 75 attributes, 21 links (1 of them derived: WarehouseStock - Warehouse)
+Result   : MATCH

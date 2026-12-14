@@ -1,0 +1,65 @@
+A. HR Stage B SELECT queries: backup2 vs integrated database
+   Q1A  before  264 rows | after  264 rows | identical
+   Q1B  before  264 rows | after  264 rows | identical
+   Q2A  before  254 rows | after  254 rows | identical
+   Q2B  before  254 rows | after  254 rows | identical
+   Q3A  before  565 rows | after  565 rows | identical
+   Q3B  before  565 rows | after  565 rows | identical
+   Q4A  before  482 rows | after  482 rows | identical
+   Q4B  before  482 rows | after  482 rows | identical
+   Q5   before   13 rows | after   13 rows | identical
+   Q6   before  410 rows | after  410 rows | same rows, different order among ties
+   Q7   before   17 rows | after   17 rows | identical
+   Q8   before   89 rows | after   89 rows | same rows, different order among ties
+
+B. Logistics Stage B SELECT queries: their backup vs integrated database
+   Q1A  before  201 rows | after  201 rows | identical
+   Q1B  before   28 rows | after   28 rows | identical
+   Q2A  before   17 rows | after   17 rows | identical apart from the name column | original fails (w.managername was replaced), adapted version used
+   Q2B  before   17 rows | after   17 rows | identical apart from the name column | original fails (w.managername was replaced), adapted version used
+   Q3A  before    0 rows | after    0 rows | identical apart from the name column | original fails (el.borrowername was replaced), adapted version used
+   Q3B  before    0 rows | after    0 rows | identical apart from the name column | original fails (el.borrowername was replaced), adapted version used
+   Q4A  before  495 rows | after  495 rows | identical
+   Q4B  before  495 rows | after  495 rows | identical
+   Q5   before  500 rows | after  500 rows | same rows, different order among ties apart from the name column | original fails (w.managername was replaced), adapted version used
+   Q6   before  464 rows | after  464 rows | identical
+   Q7   before  283 rows | after  283 rows | same rows, different order among ties
+   Q8   before   36 rows | after   36 rows | identical
+
+C. HR Stage B DELETE and UPDATE, on throwaway copies (rows affected)
+   D1  backup2: DELETE 0       integrated: DELETE 0
+   D2  backup2: DELETE 0       integrated: DELETE 0
+   D3  backup2: DELETE 0       integrated: DELETE 0
+   U1  backup2: UPDATE 178     integrated: UPDATE 178
+   U2  backup2: UPDATE 0       integrated: UPDATE 0
+   U3  backup2: UPDATE 1       integrated: UPDATE 1
+
+D. Logistics Stage B DELETE and UPDATE, on throwaway copies (rows affected)
+   D1  their backup: DELETE 232     integrated: DELETE 232
+   D2  their backup: DELETE 149     integrated: DELETE 149
+   D3  their backup: DELETE 0       integrated: DELETE 0
+   U1  their backup: UPDATE 17      integrated: UPDATE 17
+   U2  their backup: UPDATE 326     integrated: UPDATE 326
+   U3  their backup: UPDATE 0       integrated: UPDATE 0
+
+E. Stage B constraints still reject bad data (integrated copy)
+   C1 chk_min_salary: ERROR:  new row for relation "employee" violates check constraint "chk_min_salary"
+   C2 chk_reasonable_clockin: ERROR:  new row for relation "attendancerecord" violates check constraint "chk_reasonable_clockin"
+   C3 uq_employee_workdate: ERROR:  duplicate key value violates unique constraint "uq_employee_workdate"
+   L1 chk_loan_return_consistency: ERROR:  new row for relation "equipmentloan" violates check constraint "chk_loan_return_consistency"
+   L2 trg_check_price_vs_catalog: ERROR:  UnitPricePaid (99999999.00) exceeds 3x the catalog price (3275.32) for ItemID 725
+   L3 chk_supplier_email_format: ERROR:  new row for relation "supplier" violates check constraint "chk_supplier_email_format"
+
+F. New foreign keys (tests/new_links_test.sql, integrated copy)
+   ERROR:  insert or update on table "equipmentloan" violates foreign key constraint "fk_loan_borrower"
+   ERROR:  insert or update on table "warehouse" violates foreign key constraint "fk_warehouse_manager"
+   ERROR:  null value in column "managerid" of relation "warehouse" violates not-null constraint
+   ERROR:  update or delete on table "administrativestaff" violates RESTRICT setting of foreign key constraint "fk_warehouse_manager" on table "warehouse"
+   statements that succeeded: 0
+
+G. RollbackCommit.sql of Stage B (integrated copy)
+   1|Mary|Hughes|39267.15 ; BEGIN ; UPDATE 1 ; 1|Mary|Hughes|99999.99 ; ROLLBACK ; 1|Mary|Hughes|39267.15 ; 101|Software Engineering|4950000.00 ; BEGIN ; UPDATE 1 ; 101|Software Engineering|5445000.00 ; COMMIT ; 101|Software Engineering|5445000.00
+   errors: none
+
+H. Stage B indexes present after integration
+   idx_attendance_workdate, idx_employee_departmentid, idx_loan_borrowerid, idx_loan_condition_duedate, idx_po_supplier_orderdate, idx_stock_current_quantity, idx_training_completiondate, idx_warehouse_managerid

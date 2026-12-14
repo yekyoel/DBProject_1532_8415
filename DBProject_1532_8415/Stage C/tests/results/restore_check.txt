@@ -1,0 +1,31 @@
+backup3 restored into a separate, empty PostgreSQL container
+PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+object | rows | content in original = content in restored
+migration.rowaudit                         18  MATCH
+migration.staffmap                        800  MATCH
+public.academicstaff                      500  MATCH
+public.administrativestaff                500  MATCH
+public.attendancerecord                 19465  MATCH
+public.campusroom                         600  MATCH
+public.catalogitem                       1100  MATCH
+public.consumableitem                     550  MATCH
+public.department                         500  MATCH
+public.employee                          1000  MATCH
+public.employee_training                15284  MATCH
+public.equipmentloan                    15242  MATCH
+public.fixedassetitem                     550  MATCH
+public.purchaseorder                     1000  MATCH
+public.purchaseorderline                19773  MATCH
+public.storagezone                        600  MATCH
+public.supplier                           464  MATCH
+public.trainingcourse                     500  MATCH
+public.vw_employee_logistics_profile      611  MATCH
+public.vw_warehouse_operations            500  MATCH
+public.warehouse                          500  MATCH
+public.warehousestock                     800  MATCH
+s1.txt s2.txt differ: char 1701, line 69
+
+Schema definition: compared with pg_dump -s. 3 lines differ in spelling only.
+PostgreSQL rewrites  x IN ('a','b')  from  (ARRAY['a','b'])::text[]  to
+ARRAY['a'::text,'b'::text]  when a dump is restored. The meaning is the same.
