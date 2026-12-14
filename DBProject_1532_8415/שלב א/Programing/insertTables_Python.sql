@@ -1,7 +1,6 @@
 -- ============================================================================
 -- Project: College Manpower & HR Management System
 -- Institution: Academic College
--- Submitter ID: 329821532
 -- File: insertTables_Python.sql
 -- Description: 20,000 AttendanceRecord rows + 20,000 Employee_Training rows
 -- Method: Method 1 (Python Script using Faker library)

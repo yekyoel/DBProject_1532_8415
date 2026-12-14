@@ -1,7 +1,6 @@
 -- ============================================================================
 -- Project: College Manpower & HR Management System
 -- Institution: Academic College
--- Submitter ID: 329821532
 -- File: dropTables.sql
 -- Description: Drop tables script strictly ordered by reverse dependency
 -- ============================================================================

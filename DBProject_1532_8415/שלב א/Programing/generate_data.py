@@ -3,7 +3,6 @@
 ============================================================================
 Project: College Manpower & HR Management System
 Institution: Academic College
-Submitter ID: 329821532
 File: generate_data.py
 Description: Generates 20,000 AttendanceRecord rows and 20,000
              Employee_Training rows using Faker, writing them to
@@ -27,8 +26,8 @@ except ImportError:
 
 # Seed for reproducibility
 fake = Faker("en_US")
-Faker.seed(329821532)
-random.seed(329821532)
+Faker.seed(42)
+random.seed(42)
 
 OUTPUT_FILE       = os.path.join(os.path.dirname(os.path.abspath(__file__)), "insertTables_Python.sql")
 TOTAL_EMPLOYEES   = 500
@@ -142,14 +141,13 @@ def generate_training_records(f):
 
 
 def main():
-    print("=== College HR DB - Data Generator (ID: 329821532) ===")
+    print("=== College HR DB - Data Generator ===")
     print(f"Output -> {OUTPUT_FILE}")
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write("-- " + "="*76 + "\n")
         f.write("-- Project: College Manpower & HR Management System\n")
         f.write("-- Institution: Academic College\n")
-        f.write("-- Submitter ID: 329821532\n")
         f.write("-- File: insertTables_Python.sql\n")
         f.write("-- Description: 20,000 AttendanceRecord rows + 20,000 Employee_Training rows\n")
         f.write("-- Method: Method 1 (Python / Faker library)\n")

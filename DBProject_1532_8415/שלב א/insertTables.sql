@@ -4,7 +4,6 @@ BEGIN;
 -- ============================================================================
 -- Project: College Manpower & HR Management System
 -- Institution: Academic College
--- Submitter ID: 329821532
 -- File: insertTables_Manual.sql
 -- Description: Manual baseline data import for Department and TrainingCourse
 -- Method: Method 3 (Manual / Direct SQL INSERTs)
@@ -55,7 +54,6 @@ INSERT INTO TrainingCourse (CourseID, CourseName, ProviderName) VALUES
 -- ============================================================================
 -- Project: College Manpower & HR Management System
 -- Institution: Academic College
--- Submitter ID: 329821532
 -- File: insertTables_Mockaroo.sql
 -- Description: 500 records for Employee, AdministrativeStaff (250), AcademicStaff (250)
 -- Method: Method 2 (Mockaroo-Generated Data)
@@ -1140,7 +1138,6 @@ FROM generate_series(751, 1000) AS t(n);
 -- ============================================================================
 -- Project: College Manpower & HR Management System
 -- Institution: Academic College
--- Submitter ID: 329821532
 -- File: insertTables_Python.sql
 -- Description: 20,000 AttendanceRecord rows + 20,000 Employee_Training rows
 -- Method: Method 1 (Python Script using Faker library)

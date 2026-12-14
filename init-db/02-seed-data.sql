@@ -1,7 +1,6 @@
 -- ============================================================================
 -- Project: College Manpower & HR Management System
 -- Institution: Academic College
--- Submitter ID: 329821532
 -- File: insertTables_Manual.sql
 -- Description: Manual baseline data import for Department and TrainingCourse
 -- Method: Method 3 (Manual / Direct SQL INSERTs)

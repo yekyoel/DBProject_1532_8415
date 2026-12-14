@@ -1,6 +1,5 @@
 # Data Dictionary
 ## College Manpower & HR Management System
-**Submitter ID:** 329821532  
 **Stage:** Stage A  
 **Date:** 2026-11-02  
 
