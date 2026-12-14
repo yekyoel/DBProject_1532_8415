@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # דוח פרויקט מסדי נתונים — שלב ג׳
 
 [חזרה לסיכום הפרויקט](../../README.md)
@@ -170,12 +172,12 @@
 
 ### שלב 7 — זיהוי סוגי הקשרים
 
-**כלל:** מפתח זר שאינו ייחודי יוצר 1:N. מפתח זר שהוא גם ייחודי יוצר 1:1. מפתח ראשי שמורכב כולו משני מפתחות זרים יוצר M:N.  
+**כלל:** מפתח זר שאינו ייחודי יוצר <span dir="ltr">1:N</span>. מפתח זר שהוא גם ייחודי יוצר 1:1. מפתח ראשי שמורכב כולו משני מפתחות זרים יוצר M:N.  
 **יישום:**
 
-- **1:N:** `Supplies`, `DeliveredTo`, `OrderedItem`, `IssuesLoan`, `LoanedAsset`, `LoanedToRoom`, `StoredInZone`, וכן הקשרים המזהים `ContainsZone` ו־`HasLine`.
-- **1:1:** שני המפתחות הזרים שהם גם המפתח הראשי המלא, `ConsumableItem.ItemID` ו־`FixedAssetItem.ItemID`. אלה קשרי ירושה, כפי שמוסבר בשלב 9.
-- **M:N:** בין `Warehouse` ל־`CatalogItem`, באמצעות `WarehouseStock`.
+- **קשרי <span dir="ltr">1:N</span>:** `Supplies`, `DeliveredTo`, `OrderedItem`, `IssuesLoan`, `LoanedAsset`, `LoanedToRoom`, `StoredInZone`, וכן הקשרים המזהים `ContainsZone` ו־`HasLine`.
+- **קשרי 1:1:** שני המפתחות הזרים שהם גם המפתח הראשי המלא, `ConsumableItem.ItemID` ו־`FixedAssetItem.ItemID`. אלה קשרי ירושה, כפי שמוסבר בשלב 9.
+- **קשר M:N:** בין `Warehouse` ל־`CatalogItem`, באמצעות `WarehouseStock`.
 
 ### שלב 8 — זיהוי טבלאות קישור
 
@@ -191,7 +193,7 @@
 
 ### שלב 10 — קביעת השתתפות וריבוי
 
-**כלל:** מפתח זר `NOT NULL` פירושו שהבן חייב אב, כלומר `(1,1)` בצד האב. בצד הבן הסכמה אינה מחייבת קיום של בנים, כלומר `(0,M)`.  
+**כלל:** מפתח זר `NOT NULL` פירושו שהבן חייב אב, כלומר `(1,1)` בצד האב. בצד הבן הסכמה אינה מחייבת קיום של בנים, כלומר <span dir="ltr">`(0,M)`</span>.  
 **יישום:** כל המפתחות הזרים הם `NOT NULL`. הנתונים תומכים בסימון האופציונלי: ל־110 מחסנים אין מלאי, ל־76 מחסנים אין הזמנות רכש ו־533 פריטים אינם במלאי. בקשרים אחרים לכל אב יש כרגע לפחות בן אחד (למשל, לכל ספק יש הזמנה), אבל שום אילוץ אינו דורש זאת, ולכן גם הם סומנו כאופציונליים.
 
 ### שלב 11 — בניית ה־ERD
@@ -240,8 +242,8 @@
 
 | קשר חדש | בין | ריבוי | משמעות |
 |---|---|---|---|
-| `Manages` | `AdministrativeStaff` ← `Warehouse` | 1:N | לכל מחסן מנהל אחד מהסגל המנהלי. עובד יכול לנהל כמה מחסנים |
-| `Borrows` | `Employee` ← `EquipmentLoan` | 1:N | לכל השאלה עובד אחד. עובד יכול לשאול פעמים רבות |
+| `Manages` | `AdministrativeStaff` ← `Warehouse` | <span dir="ltr">1:N</span> | לכל מחסן מנהל אחד מהסגל המנהלי. עובד יכול לנהל כמה מחסנים |
+| `Borrows` | `Employee` ← `EquipmentLoan` | <span dir="ltr">1:N</span> | לכל השאלה עובד אחד. עובד יכול לשאול פעמים רבות |
 
 ---
 
@@ -314,7 +316,7 @@
 | שמות טבלאות, אילוצים ואינדקסים | אין כפילויות |
 | מפתחות | טווחי המספרים חופפים (בשני האגפים מתחילים ב־1), אבל הם בטבלאות שונות ולכן אין התנגשות |
 | סוגי נתונים | כל המפתחות בשני האגפים הם `INTEGER`, ולכן המפתחות הזרים החדשים תואמים |
-| ישויות כפולות | אין טבלה שמופיעה בשני האגפים. הכפילות היחידה הייתה "אדם", והיא נפתרה בהחלטות 1–4 |
+| ישויות כפולות | אין טבלה שמופיעה בשני האגפים. הכפילות היחידה הייתה "אדם", והיא נפתרה בהחלטות <span dir="ltr">1–4</span> |
 
 ---
 
@@ -330,12 +332,16 @@
 
 הסקריפט [`check_diagrams.py`](tests/check_diagrams.py) משווה את שני התרשימים המשולבים לבסיס הנתונים: טבלאות, עמודות, מפתחות וקשרים. התוצאה:
 
+<div dir="ltr">
+
 ```text
 Database : 18 tables, 96 columns, 20 foreign keys
 DSD      : 18 tables, 20 foreign keys
 ERD      : 18 entities, 75 attributes, 21 links (1 of them derived: WarehouseStock - Warehouse)
 Result   : MATCH
 ```
+
+</div>
 
 ---
 
@@ -360,7 +366,7 @@ Result   : MATCH
 
 ### בניית המיפוי של המנהלים
 
-`ROW_NUMBER` ממספר את השמות בצד אחד ואת העובדים בצד השני, וה־`JOIN` מחבר בין אותו מספר סידורי:
+הפונקציה `ROW_NUMBER` ממספרת את השמות בצד אחד ואת העובדים בצד השני, וה־`JOIN` מחבר בין אותו מספר סידורי:
 
 ```sql
 INSERT INTO migration.StaffMap (SourceRole, SourceName, SourceNumber, EmployeeID)
@@ -415,8 +421,8 @@ ALTER TABLE EquipmentLoan DROP COLUMN BorrowerName;
 
 | ניסיון | תוצאה בפועל |
 |---|---|
-| הרצה שנייה על אותו בסיס נתונים | נעצר: `Integrate.sql has already been run on this database.` |
-| הרצה על עותק שבו חסר עובד מנהלי אחד | נעצר: `1 source names could not be mapped to an employee`. בדקנו שהעמודה `ManagerName` עדיין קיימת ושהסכמה `migration` לא נוצרה |
+| הרצה שנייה על אותו בסיס נתונים | נעצר: <span dir="ltr">`Integrate.sql has already been run on this database.`</span> |
+| הרצה על עותק שבו חסר עובד מנהלי אחד | נעצר: <span dir="ltr">`1 source names could not be mapped to an employee`</span>. בדקנו שהעמודה `ManagerName` עדיין קיימת ושהסכמה `migration` לא נוצרה |
 
 ---
 
@@ -476,8 +482,8 @@ DELETE FROM Employee WHERE EmployeeID = 2;
 **מה היה צריך להתאים:** השאילתות Q2 ו־Q3 (בשתי הצורות) ו־Q5 של הלוגיסטיקה פנו ל־`ManagerName` ול־`BorrowerName`, שהוסרו. הגרסאות המותאמות נמצאות ב־[`external_queries_adapted.sql`](tests/external_queries_adapted.sql), והקובץ המקורי של הקבוצה לא שונה. ההבדל היחיד הוא מקור השם:
 
 ```sql
--- לפני:  w.ManagerName
--- אחרי:
+-- Before:  w.ManagerName
+-- After:
 e.FirstName || ' ' || e.LastName AS ManagerName
 ...
 JOIN Employee e ON e.EmployeeID = w.ManagerID
@@ -685,7 +691,7 @@ ORDER  BY UnitsMissing DESC, WarehouseName;
 
 ### שאילתה 2.2 — רכש שנתי לפי מחלקה מול התקציב
 
-**השאלה:** על כמה רכש בשנה אחראית כל מחלקה, דרך המחסנים שעובדיה מנהלים, וכמה זה ביחס לתקציב השנתי שלה? ההזמנות מכסות שלוש שנים (2023–2025) והתקציב הוא שנתי, ולכן משווים לממוצע שנתי.
+**השאלה:** על כמה רכש בשנה אחראית כל מחלקה, דרך המחסנים שעובדיה מנהלים, וכמה זה ביחס לתקציב השנתי שלה? ההזמנות מכסות שלוש שנים (<span dir="ltr">2023–2025</span>) והתקציב הוא שנתי, ולכן משווים לממוצע שנתי.
 
 ```sql
 WITH Period AS (
@@ -729,6 +735,8 @@ LIMIT  10;
 
 **איך בדקנו:** שחזרנו את הקובץ לשרת PostgreSQL חדש וריק. לכל טבלה ומבט השווינו את מספר השורות ואת טביעת האצבע (MD5) של התוכן, לפני הגיבוי ואחרי השחזור:
 
+<div dir="ltr">
+
 ```text
 backup3 restored into a separate, empty PostgreSQL container
 PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
@@ -763,6 +771,8 @@ PostgreSQL rewrites  x IN ('a','b')  from  (ARRAY['a','b'])::text[]  to
 ARRAY['a'::text,'b'::text]  when a dump is restored. The meaning is the same.
 ```
 
+</div>
+
 כל צילומי המסך של תוצאות השאילתות בדוח זה צולמו על בסיס הנתונים **המשוחזר**.
 
 ---
@@ -774,12 +784,12 @@ ARRAY['a'::text,'b'::text]  when a dump is restored. The meaning is the same.
 ### אפשרות א׳ — שחזור התוצר הסופי
 
 ```powershell
-docker cp "DBProject_1532_8415\Stage C\backup3" PostgreSQL_DB:/tmp/backup3
+docker cp "DBProject_1532_8415\שלב ג\backup3" PostgreSQL_DB:/tmp/backup3
 docker exec PostgreSQL_DB sh -c 'createdb -U $POSTGRES_USER college_stage_c'
 docker exec PostgreSQL_DB sh -c 'pg_restore -U $POSTGRES_USER -d college_stage_c --no-owner /tmp/backup3'
 ```
 
-ב־pgAdmin לוחצים לחיצה ימנית על Databases ← Refresh, ופותחים Query Tool על `college_stage_c`.
+ב־pgAdmin לוחצים לחיצה ימנית על Databases ובוחרים Refresh, ואז פותחים Query Tool על `college_stage_c`.
 
 ### אפשרות ב׳ — ביצוע האינטגרציה מהתחלה
 
@@ -798,8 +808,8 @@ docker exec PostgreSQL_DB sh -c 'pg_restore -U $POSTGRES_USER -d college_integra
 **2. אינטגרציה ומבטים:**
 
 ```powershell
-docker cp "DBProject_1532_8415\Stage C\Integrate.sql" PostgreSQL_DB:/tmp/Integrate.sql
-docker cp "DBProject_1532_8415\Stage C\Views.sql" PostgreSQL_DB:/tmp/Views.sql
+docker cp "DBProject_1532_8415\שלב ג\Integrate.sql" PostgreSQL_DB:/tmp/Integrate.sql
+docker cp "DBProject_1532_8415\שלב ג\Views.sql" PostgreSQL_DB:/tmp/Views.sql
 docker exec PostgreSQL_DB sh -c 'psql -U $POSTGRES_USER -d college_integration -v ON_ERROR_STOP=1 -f /tmp/Integrate.sql'
 docker exec PostgreSQL_DB sh -c 'psql -U $POSTGRES_USER -d college_integration -v ON_ERROR_STOP=1 -f /tmp/Views.sql'
 ```
@@ -807,7 +817,7 @@ docker exec PostgreSQL_DB sh -c 'psql -U $POSTGRES_USER -d college_integration -
 **3. בדיקה:**
 
 ```powershell
-docker cp "DBProject_1532_8415\Stage C\tests\verify_integration.sql" PostgreSQL_DB:/tmp/verify_integration.sql
+docker cp "DBProject_1532_8415\שלב ג\tests\verify_integration.sql" PostgreSQL_DB:/tmp/verify_integration.sql
 docker exec PostgreSQL_DB sh -c 'psql -U $POSTGRES_USER -d college_integration -f /tmp/verify_integration.sql'
 ```
 
@@ -836,3 +846,5 @@ docker cp PostgreSQL_DB:/tmp/backup3 backup3_new
 | [`external_queries_adapted.sql`](tests/external_queries_adapted.sql) | חמש השאילתות המותאמות של הלוגיסטיקה |
 | [`check_diagrams.py`](tests/check_diagrams.py) | השוואת התרשימים לבסיס הנתונים |
 | [`tests/results`](tests/results) | פלט אמיתי של הבדיקות |
+
+</div>

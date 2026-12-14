@@ -1,11 +1,13 @@
+<div dir="rtl">
+
 # מערכת ניהול כוח אדם ומשאבי אנוש למכללה
-## College Manpower & Human Resources (HR) Management System
+## &rlm;College Manpower & Human Resources (HR) Management System
 
 **סוג המוסד:** מכללה אקדמית (College)  
 **קורס:** בסיסי נתונים (מסדי נתונים)  
 **שמות המגישים:** יואל יקותיאל, איתי בן עמי  
 **מזהה פרויקט:** `DBProject_1532_8415`  
-**סביבת עבודה טכנולוגית:** PostgreSQL 17 / 16+, Docker Compose, pgAdmin 4, Python 3, Google AI Studio  
+**סביבת עבודה טכנולוגית:** <span dir="ltr">PostgreSQL 17 / 16+, Docker Compose, pgAdmin 4, Python 3, Google AI Studio</span>  
 
 ---
 
@@ -37,24 +39,17 @@
 
 המערכת מספקת מענה לארבעה מודולים תפעוליים מרכזיים:
 
-```
-                          ┌──────────────────────────────────────────────┐
-                          │     מערכת ניהול כוח אדם למכללה (HR)           │
-                          └──────────────────────┬───────────────────────┘
-                                                 │
-         ┌───────────────────────┬───────────────┴───────────────┬───────────────────────┐
-         ▼                       ▼                               ▼                       ▼
- 1. היררכיית עובדים       2. מבנה מחלקתי                 3. יומני נוכחות          4. קטלוג הדרכות
-  • סגל אקדמי (קביעות,     • מעקב תקציבי מחלקתי           • שעון כניסה ויציאה      • קורסי בטיחות
-    תחומי מחקר, דרגות)     • שיוך עובדים למחלקות           • ישות חלשה תלויה       • השתלמויות פדגוגיות
-  • סגל מנהלי (משרדים,     • מניעת מחיקת מחלקה             • אימות זמנים יומי      • מעקב הסמכות רב-פעמי
-    דרגי ניהול, תפקידים)     פעילה (RESTRICT)              • בקרה על שעות עבודה    • קשר רבים-לרבים (M:N)
-```
+| 1. היררכיית עובדים | 2. מבנה מחלקתי | 3. יומני נוכחות | 4. קטלוג הדרכות |
+| --- | --- | --- | --- |
+| סגל אקדמי (קביעות, תחומי מחקר, דרגות) | מעקב תקציבי מחלקתי | שעון כניסה ויציאה | קורסי בטיחות |
+| סגל מנהלי (משרדים, דרגי ניהול, תפקידים) | שיוך עובדים למחלקות | ישות חלשה תלויה | השתלמויות פדגוגיות |
+| | מניעת מחיקת מחלקה פעילה (`RESTRICT`) | אימות זמנים יומי | מעקב הסמכות רב־פעמי |
+| | | בקרה על שעות עבודה | קשר רבים־לרבים (M:N) |
 
 1. **עובדים והתמחות סגל (Staff & Subtypes):**  
    שימוש במודל ירושה רלציוני (Supertype/Subtype) מסוג Table-per-Type. כלל הנתונים המשותפים (ת"ז, שכר יסוד, תאריך תחילת עבודה, שיוך מחלקתי) שמורים בטבלת העל `Employee`, בעוד שדות ייחודיים נשמרים בטבלאות הבן `AcademicStaff` ו־`AdministrativeStaff` עם מפתח זר תלוי מחיקה (`CASCADE`).
 2. **מחלקות ותקציבים (Departments):**  
-   טבלה מרכזית `Department` המגדירה שמות מחלקות ותקציב שנתי, בקשר של 1:N מול העובדים.
+   טבלה מרכזית `Department` המגדירה שמות מחלקות ותקציב שנתי, בקשר של <span dir="ltr">1:N</span> מול העובדים.
 3. **יומני נוכחות (Attendance Tracking):**  
    מידול כישות חלשה `AttendanceRecord` עם מפתח מורכב `(EmployeeID, RecordID)`. תאריכי משמרת וזמני כניסה ויציאה נבדקים באילוצי טווח תקינים.
 4. **הדרכות וקורסים (Training Catalog):**  
@@ -65,8 +60,8 @@
 ## 3. ארכיטקטורה וטכנולוגיות
 
 | רכיב / שכבה | טכנולוגיה / כלי | שימוש בפרויקט |
-| :--- | :--- | :--- |
-| **מנוע מסד נתונים** | **PostgreSQL 17 / 16+** | ניהול הנתונים, אילוצי שלמות, מפתחות זרים, סוגי נתונים מתקדמים |
+| --- | --- | --- |
+| **מנוע מסד נתונים** | <span dir="ltr">**PostgreSQL 17 / 16+**</span> | ניהול הנתונים, אילוצי שלמות, מפתחות זרים, סוגי נתונים מתקדמים |
 | **ממשק ניהול בסיס נתונים** | **pgAdmin 4** | הרצת שאילתות, בדיקות ויזואליות, יצירת גיבויים ושחזורים |
 | **וירטואליזציה וקונטיינרים** | **Docker & Docker Compose** | הרמת סביבת מסד נתונים ו־pgAdmin בקלות ובצורה מבודדת |
 | **מחוללי נתונים ואוטומציה** | **Python (Faker), Mockaroo** | ייצור עשרות אלפי רשומות ריאליסטיות לבדיקות עומס ואמינות |
@@ -108,14 +103,14 @@
 
 ---
 
-### 📍 [שלב ג׳ — אינטגרציה ומבטים (לחצו למעבר לדוח המלא)](DBProject_1532_8415/Stage%20C/README.md)
+### 📍 [שלב ג׳ — אינטגרציה ומבטים (לחצו למעבר לדוח המלא)](DBProject_1532_8415/שלב%20ג/README.md)
 * **מה בוצע בשלב זה:** איחוד בסיס הנתונים שלנו עם אגף הלוגיסטיקה והרכש בשיטת Migration: הינדוס לאחור של האגף החיצוני, ERD ו־DSD משולבים, סקריפט אינטגרציה ללא יצירה מחדש של טבלאות, ושני מבטים עם ארבע שאילתות. התוצאה: 18 טבלאות ו־78,928 רשומות, ללא אובדן נתונים.
 * **קישור ישיר לקובצי שלב ג׳:**
-  - [דוח שלב ג׳ — README של שלב ג׳](DBProject_1532_8415/Stage%20C/README.md)
-  - [סקריפט האינטגרציה (`Integrate.sql`)](DBProject_1532_8415/Stage%20C/Integrate.sql)
-  - [מבטים ושאילתות (`Views.sql`)](DBProject_1532_8415/Stage%20C/Views.sql)
-  - [תרשימי ERD ו־DSD](DBProject_1532_8415/Stage%20C/ERD%26DSD)
-  - [קובץ גיבוי משולב (`backup3`)](DBProject_1532_8415/Stage%20C/backup3)
+  - [דוח שלב ג׳ — README של שלב ג׳](DBProject_1532_8415/שלב%20ג/README.md)
+  - [סקריפט האינטגרציה (`Integrate.sql`)](DBProject_1532_8415/שלב%20ג/Integrate.sql)
+  - [מבטים ושאילתות (`Views.sql`)](DBProject_1532_8415/שלב%20ג/Views.sql)
+  - [תרשימי ERD ו־DSD](DBProject_1532_8415/שלב%20ג/ERD%26DSD)
+  - [קובץ גיבוי משולב (`backup3`)](DBProject_1532_8415/שלב%20ג/backup3)
 
 ---
 
@@ -134,10 +129,9 @@
 ## 6. הוראות התקנה והרצה ראשונית (Quick Start)
 
 ### א. הפעלת סביבת Docker
-הפרויקט כולל קובץ `docker-compose.yml` המרים מסד נתונים PostgreSQL ושרת pgAdmin 4 בלחיצה אחת:
+הפרויקט כולל קובץ `docker-compose.yml` המרים מסד נתונים PostgreSQL ושרת pgAdmin 4 ברקע, בפקודה אחת:
 
 ```bash
-# הרמת הקונטיינרים ברקע
 docker compose up -d
 ```
 * **גישה ל־pgAdmin:** בדפדפן בכתובת `http://localhost:8080`.
@@ -162,49 +156,55 @@ docker exec -i PostgreSQL_DB psql -U postgres -d college_hr_db -f - < "$stage\au
 
 ## 7. מבנה התיקיות בפרויקט (Repository Structure)
 
-```
+<div dir="ltr">
+
+<pre>
 collegeProject/
 │
-├── README.md                      # מסמך זה — שער וסקירה כללית של כלל המערכת והשלבים
-├── docker-compose.yml             # קובץ הגדרת שירותי Docker (PostgreSQL + pgAdmin)
-├── .env                           # קובץ הגדרות סביבה וסיסמאות מקומי
+├── README.md                      # <span dir="rtl">מסמך זה — שער וסקירה כללית של כלל המערכת והשלבים</span>
+├── docker-compose.yml             # <span dir="rtl">קובץ הגדרת שירותי Docker (PostgreSQL + pgAdmin)</span>
+├── .env                           # <span dir="rtl">קובץ הגדרות סביבה וסיסמאות מקומי</span>
 │
-├── screenshots/                   # צילומי מסך של ממשקי המערכת, הגיבויים, השאילתות והבדיקות
-│   ├── stage1/                    # צילומי מסך של שלב א' (UI, אכלוס, גיבויים)
-│   └── stage2/                    # צילומי מסך של שלב ב' (שאילתות, אילוצים, טרנזקציות ואינדקסים)
+├── screenshots/                   # <span dir="rtl">צילומי מסך של ממשקי המערכת, הגיבויים, השאילתות והבדיקות</span>
+│   ├── stage1/                    # <span dir="rtl">צילומי מסך של שלב א' (UI, אכלוס, גיבויים)</span>
+│   └── stage2/                    # <span dir="rtl">צילומי מסך של שלב ב' (שאילתות, אילוצים, טרנזקציות ואינדקסים)</span>
 │
-├── init-db/                       # סקריפטים לאתחול אוטומטי של קונטיינר PostgreSQL
+├── init-db/                       # <span dir="rtl">סקריפטים לאתחול אוטומטי של קונטיינר PostgreSQL</span>
 │   ├── 01-schema.sql
 │   └── 02-seed-data.sql
 │
-└── DBProject_1532_8415/           # תיקיית ההגשה הראשית
-    └── שלב א/                    # שלב א' המלא
-        ├── README.md              # דוח שלב א' המפורט והמקיף (ERD, אכלוס, גיבוי וכו')
-        ├── createTables.sql       # סקריפט יצירת 7 הטבלאות ב-3NF
-        ├── dropTables.sql         # סקריפט מחיקת הטבלאות בסדר הפוך
-        ├── insertTables.sql       # סקריפט אכלוס מלא (43,000 שורות)
-        ├── selectAll.sql          # שאילתות לבדיקת תוכן הטבלאות
-        ├── audit.sql              # שאילתת ספירת שורות
-        ├── Data_Dictionary.md     # מילון נתונים מפורט
-        ├── backups/               # קובצי הגיבוי הרשמיים (.dump)
-        ├── DataImportFiles/       # שיטת אכלוס 3: SQL ידני
-        ├── mockarooFiles/         # שיטת אכלוס 2: קובצי Mockaroo
-        ├── Programing/            # שיטת אכלוס 1: סקריפט Python ו-Faker
-        ├── ERD&DSD/               # תרשימי המודל וקובצי מקור ב-ERDPlus
-        └── UI_mockUp/             # קוד מקור מלא של אב-הטיפוס (React)
-    └── שלב ב/                    # שלב ב' — שאילתות, אילוצים ואינדקסים
-        ├── README.md              # דוח שלב ב'
+└── DBProject_1532_8415/           # <span dir="rtl">תיקיית ההגשה הראשית</span>
+    └── שלב א/                    # <span dir="rtl">שלב א' המלא</span>
+        ├── README.md              # <span dir="rtl">דוח שלב א' המפורט והמקיף (ERD, אכלוס, גיבוי וכו')</span>
+        ├── createTables.sql       # <span dir="rtl">סקריפט יצירת 7 הטבלאות ב-3NF</span>
+        ├── dropTables.sql         # <span dir="rtl">סקריפט מחיקת הטבלאות בסדר הפוך</span>
+        ├── insertTables.sql       # <span dir="rtl">סקריפט אכלוס מלא (43,000 שורות)</span>
+        ├── selectAll.sql          # <span dir="rtl">שאילתות לבדיקת תוכן הטבלאות</span>
+        ├── audit.sql              # <span dir="rtl">שאילתת ספירת שורות</span>
+        ├── Data_Dictionary.md     # <span dir="rtl">מילון נתונים מפורט</span>
+        ├── backups/               # <span dir="rtl">קובצי הגיבוי הרשמיים (<span dir="ltr">.dump</span>)</span>
+        ├── DataImportFiles/       # <span dir="rtl">שיטת אכלוס 3: SQL ידני</span>
+        ├── mockarooFiles/         # <span dir="rtl">שיטת אכלוס 2: קובצי Mockaroo</span>
+        ├── Programing/            # <span dir="rtl">שיטת אכלוס 1: סקריפט Python ו-Faker</span>
+        ├── ERD&amp;DSD/               # <span dir="rtl">תרשימי המודל וקובצי מקור ב-ERDPlus</span>
+        └── UI_mockUp/             # <span dir="rtl">קוד מקור מלא של אב-הטיפוס (React)</span>
+    └── שלב ב/                    # <span dir="rtl">שלב ב' — שאילתות, אילוצים ואינדקסים</span>
+        ├── README.md              # <span dir="rtl">דוח שלב ב'</span>
         ├── Queries.sql            # 8 SELECT, 3 DELETE, 3 UPDATE
-        ├── Constraints.sql        # 3 אילוצים חדשים (ALTER TABLE)
-        ├── RollbackCommit.sql     # הדגמת ROLLBACK ו-COMMIT
-        ├── Index.sql              # 3 אינדקסים + EXPLAIN ANALYZE
-        └── backup2                # גיבוי מעודכן
-    └── Stage C/                   # שלב ג' — אינטגרציה ומבטים
-        ├── README.md              # דוח שלב ג'
-        ├── Integrate.sql          # סקריפט האינטגרציה
-        ├── Views.sql              # 2 מבטים ו-4 שאילתות
-        ├── backup3                # גיבוי בסיס הנתונים המשולב
-        ├── ERD&DSD/               # 4 תרשימים: קובצי ERDPlus ותמונות
-        ├── screenshots/           # צילומי תוצאות מ-pgAdmin
-        └── tests/                 # בדיקות והפלט שלהן
-```
+        ├── Constraints.sql        # <span dir="rtl">3 אילוצים חדשים (ALTER TABLE)</span>
+        ├── RollbackCommit.sql     # <span dir="rtl">הדגמת ROLLBACK ו-COMMIT</span>
+        ├── Index.sql              # <span dir="rtl">3 אינדקסים + EXPLAIN ANALYZE</span>
+        └── backup2                # <span dir="rtl">גיבוי מעודכן</span>
+    └── שלב ג/                    # <span dir="rtl">שלב ג' — אינטגרציה ומבטים</span>
+        ├── README.md              # <span dir="rtl">דוח שלב ג'</span>
+        ├── Integrate.sql          # <span dir="rtl">סקריפט האינטגרציה</span>
+        ├── Views.sql              # <span dir="rtl">2 מבטים ו-4 שאילתות</span>
+        ├── backup3                # <span dir="rtl">גיבוי בסיס הנתונים המשולב</span>
+        ├── ERD&amp;DSD/               # <span dir="rtl">4 תרשימים: קובצי ERDPlus ותמונות</span>
+        ├── screenshots/           # <span dir="rtl">צילומי תוצאות מ-pgAdmin</span>
+        └── tests/                 # <span dir="rtl">בדיקות והפלט שלהן</span>
+</pre>
+
+</div>
+
+</div>
